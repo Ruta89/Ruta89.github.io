@@ -1,10 +1,12 @@
-const CACHE_NAME = 'antygravity-czasomierz-ui-ux-v2';
+const CACHE_NAME = 'antygravity-czasomierz-v3';
 const URLS_TO_CACHE = [
   './',
   './index.html',
   './style.css',
   './manifest.json',
   './favicon.ico?v=2',
+  './vendor/firebase-app-compat.js',
+  './vendor/firebase-firestore-compat.js',
   './js/theme-init.js',
   './js/config.js',
   './js/ui.js',

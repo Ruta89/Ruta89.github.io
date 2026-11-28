@@ -32,6 +32,9 @@
         const summaryCounter = document.getElementById('summary-counter');
         const summaryNoteWrap = document.getElementById('summary-note-wrap');
         const summaryNote = document.getElementById('summary-note');
+        const expectedPiecesRow = document.getElementById('expectedPiecesRow');
+        const summaryExpectedPieces = document.getElementById('summary-expected-pieces');
+        const summaryPiecePace = document.getElementById('summary-piece-pace');
         const spoolTrackerRow = document.getElementById('spoolTrackerRow');
         const spoolTrackerText = document.getElementById('spoolTrackerText');
         const btnMarkSpoolExchange = document.getElementById('btnMarkSpoolExchange');
@@ -395,6 +398,16 @@
             return `${Math.round(val * 60)} min`;
         }
 
+        function formatPieceDuration(totalSec) {
+            if (!Number.isFinite(totalSec) || totalSec <= 0) return '-';
+            const rounded = Math.round(totalSec);
+            const h = Math.floor(rounded / 3600);
+            const m = Math.floor((rounded % 3600) / 60);
+            const s = rounded % 60;
+            if (h > 0) return `${h} h ${m} min`;
+            return `${m} min ${s} s`;
+        }
+
         function updateTimePerPiece() {
             const out = document.getElementById('out-time-piece');
             if (!out) return;
@@ -405,9 +418,34 @@
                 return;
             }
             const totalSec = (currentTimeUnit === 'minutes' ? val * 60 : val * 3600) / pcs;
-            const m = Math.floor(totalSec / 60);
-            const s = Math.round(totalSec % 60);
-            out.textContent = m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min ${s} s`;
+            out.textContent = formatPieceDuration(totalSec);
+        }
+
+        function updateExpectedPiecesProgress(tickInfo) {
+            if (!expectedPiecesRow || !summaryExpectedPieces) return;
+            const pcs = parseInt(piecesInput ? piecesInput.value : '', 10);
+            const totalMs = tickInfo?.originalTotalMs || 0;
+            const elapsedMs = tickInfo?.elapsedMs || 0;
+
+            if (!Number.isFinite(pcs) || pcs <= 0 || totalMs <= 0) {
+                expectedPiecesRow.hidden = true;
+                expectedPiecesRow.classList.remove('overtime');
+                return;
+            }
+
+            const secPerPiece = (totalMs / 1000) / pcs;
+            const elapsedSec = Math.max(0, elapsedMs / 1000);
+            const expectedCount = Math.min(pcs, Math.floor(elapsedSec / secPerPiece));
+            const isOvertime = elapsedMs >= totalMs;
+
+            summaryExpectedPieces.textContent = isOvertime
+                ? `${pcs} / ${pcs} szt. (norma minęła)`
+                : `${expectedCount} / ${pcs} szt.`;
+            if (summaryPiecePace) {
+                summaryPiecePace.textContent = `${formatPieceDuration(secPerPiece)} / szt.`;
+            }
+            expectedPiecesRow.classList.toggle('overtime', isOvertime);
+            expectedPiecesRow.hidden = false;
         }
 
         function updateIdlePreview(timerInst, inputEl, clockEl, labelEl, endEl, includeSeconds) {
@@ -736,7 +774,10 @@
                 hideActiveOrderSummary();
                 updateMainIdlePreview();
             },
-            onTick: checkSpoolExchangeReminder,
+            onTick: (tickInfo) => {
+                checkSpoolExchangeReminder(tickInfo);
+                updateExpectedPiecesProgress(tickInfo);
+            },
             onCancelCleanup: () => {
                 resetSpoolExchanges();
                 UI.showToast('Anulowano odliczanie (zlecenie nie zostało zapisane).', 'info');
@@ -1084,6 +1125,25 @@
 
         historyFilter?.addEventListener('change', () => History.renderHistory());
         historySearch?.addEventListener('input', debouncedRenderHistory);
+
+        const btnLoadOlderHistory = document.getElementById('btnLoadOlderHistory');
+        btnLoadOlderHistory?.addEventListener('click', async () => {
+            btnLoadOlderHistory.disabled = true;
+            btnLoadOlderHistory.textContent = 'Ładowanie…';
+            try {
+                const res = await Storage.loadOlderEntries();
+                if (res.addedCount > 0) {
+                    UI.showToast(`Załadowano ${res.addedCount} starszych wpisów.`, 'success');
+                } else {
+                    UI.showToast('Wczytano całą dostępną historię.', 'info');
+                }
+            } catch (err) {
+                console.error('Błąd ładowania starszej historii:', err);
+                UI.showToast('Nie udało się pobrać starszych wpisów.', 'warning');
+            } finally {
+                History.renderHistory();
+            }
+        });
 
         document.getElementById('btnClearHistory')?.addEventListener('click', () => History.clearHistory());
         document.getElementById('btnPrintReport')?.addEventListener('click', () => History.printReport());

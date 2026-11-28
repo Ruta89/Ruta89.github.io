@@ -64,57 +64,61 @@
             </div>
 
             <div class="header-actions">
-                <button type="button" id="pwaInstallBtn" class="btn btn-outline btn-sm" style="display: none;"
-                    title="Zainstaluj jako aplikację PWA">
-                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path>
-                    </svg>
-                    <span>Zainstaluj PWA</span>
-                </button>
-                <div id="firestoreSyncBadge" class="pwa-badge sync-local" role="status" aria-live="polite"
-                    aria-atomic="true" title="Status synchronizacji bazy Firestore">
-                    <span class="pulse-dot" aria-hidden="true"></span>
-                    <span id="firestoreStatusText">Chmura: Łączenie...</span>
-                </div>
-                <div id="pwaBadge" class="pwa-badge" role="status" aria-live="polite" aria-atomic="true"
-                    title="Status połączenia sieciowego">
-                    <span class="pulse-dot" aria-hidden="true"></span>
-                    <span id="pwaStatusText">Online</span>
-                </div>
-                <button type="button" id="themeToggleBtn" class="btn-icon-round theme-toggle-btn"
-                    title="Zmień motyw (ciemny / jasny wysoki kontrast)">
-                    <span class="theme-to-light">
+                <div class="header-status-group">
+                    <button type="button" id="pwaInstallBtn" class="btn btn-outline btn-sm" style="display: none;"
+                        title="Zainstaluj jako aplikację PWA">
                         <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="12" cy="12" r="4"></circle>
-                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path>
                         </svg>
-                        <span class="sr-only">Przełącz na tryb jasny (wysoki kontrast)</span>
-                    </span>
-                    <span class="theme-to-dark">
-                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                        <span>Zainstaluj PWA</span>
+                    </button>
+                    <div id="firestoreSyncBadge" class="pwa-badge sync-local" role="status" aria-live="polite"
+                        aria-atomic="true" title="Status synchronizacji bazy Firestore">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        <span id="firestoreStatusText">Chmura: Łączenie...</span>
+                    </div>
+                    <div id="pwaBadge" class="pwa-badge" role="status" aria-live="polite" aria-atomic="true"
+                        title="Status połączenia sieciowego">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        <span id="pwaStatusText">Online</span>
+                    </div>
+                </div>
+                <div class="header-icon-group">
+                    <button type="button" id="themeToggleBtn" class="btn-icon-round theme-toggle-btn"
+                        title="Zmień motyw (ciemny / jasny wysoki kontrast)">
+                        <span class="theme-to-light">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                            </svg>
+                            <span class="sr-only">Przełącz na tryb jasny (wysoki kontrast)</span>
+                        </span>
+                        <span class="theme-to-dark">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                            </svg>
+                            <span class="sr-only">Przełącz na tryb ciemny</span>
+                        </span>
+                    </button>
+                    <button type="button" id="muteBtn" class="btn-icon-round" aria-label="Wycisz dźwięk alarmu"
+                        aria-pressed="false" title="Wycisz / Włącz dźwięk alarmu">
+                        <svg class="icon-svg icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                         </svg>
-                        <span class="sr-only">Przełącz na tryb ciemny</span>
-                    </span>
-                </button>
-                <button type="button" id="muteBtn" class="btn-icon-round" aria-label="Wycisz dźwięk alarmu"
-                    aria-pressed="false" title="Wycisz / Włącz dźwięk alarmu">
-                    <svg class="icon-svg icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                    </svg>
-                    <svg class="icon-svg icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"
-                        aria-hidden="true">
-                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                        <line x1="23" y1="9" x2="17" y2="15"></line>
-                        <line x1="17" y1="9" x2="23" y2="15"></line>
-                    </svg>
-                </button>
+                        <svg class="icon-svg icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"
+                            aria-hidden="true">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <line x1="23" y1="9" x2="17" y2="15"></line>
+                            <line x1="17" y1="9" x2="23" y2="15"></line>
+                        </svg>
+                    </button>
+                </div>
             </div>
         </header>
 
@@ -283,6 +287,13 @@
                                 <span class="summary-chip-label">Licznik</span>
                                 <strong id="summary-counter" class="summary-chip-val">-</strong>
                             </div>
+                        </div>
+                        <div id="expectedPiecesRow" class="expected-pieces-row">
+                            <div class="expected-pieces-main">
+                                <span class="expected-pieces-label">Plan na teraz:</span>
+                                <strong id="summary-expected-pieces" class="expected-pieces-val">0 / 0 szt.</strong>
+                            </div>
+                            <span id="summary-piece-pace" class="expected-pieces-pace">-</span>
                         </div>
                         <div id="spoolTrackerRow" class="spool-tracker-row" hidden>
                             <span id="spoolTrackerText" class="spool-tracker-text">Wymiany szpul: 0</span>
@@ -570,6 +581,11 @@
 
                     <!-- KONTENER NA LISTĘ ZLECEŃ -->
                     <div id="history-list" class="history-list-container"></div>
+                    <div id="historyLoadMoreWrap" class="history-load-more" hidden>
+                        <button type="button" id="btnLoadOlderHistory" class="btn btn-outline btn-sm">
+                            Załaduj starsze zlecenia
+                        </button>
+                    </div>
 
                     <!-- NARZĘDZIA AKCJI I EKSPORTU -->
                     <div class="history-toolbar">
@@ -894,13 +910,9 @@
     <div id="toast-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
     <div id="validation-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-    <!-- Firebase SDK (Compat) -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"
-        integrity="sha384-mLD+wdwynYnAhgHAkdPP5hroWJXJTNy5C2OhPKM55zuiV2vjzFD1LtBohaHq2Ex8"
-        crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"
-        integrity="sha384-/SBCyt0JELVRyyrOp+QG5CdnpVoAry+uw9hdherLgyZxxePtHjOvQmJU5CHymUhT"
-        crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+    <!-- Firebase SDK (Compat - lokalnie dla niezawodności offline) -->
+    <script src="vendor/firebase-app-compat.js" defer></script>
+    <script src="vendor/firebase-firestore-compat.js" defer></script>
 
     <!-- Moduły aplikacji -->
     <script src="js/config.js" defer></script>

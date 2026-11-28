@@ -476,7 +476,9 @@ body.bg-red {
     line-height: 1.2;
 }
 
-.header-actions {
+.header-actions,
+.header-status-group,
+.header-icon-group {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -485,25 +487,53 @@ body.bg-red {
 
 @media (max-width: 640px) {
     body {
-        padding: 10px;
+        padding: 8px;
     }
     .app-header {
-        flex-direction: column;
-        align-items: stretch;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 6px 8px;
+        padding: 7px 10px;
+    }
+    .brand-container {
         gap: 8px;
-        padding: 8px 12px;
+        min-width: 0;
+    }
+    .brand-icon {
+        width: 28px;
+        height: 28px;
+    }
+    .brand-text h1 {
+        font-size: 0.98rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
     .header-actions {
-        width: 100%;
+        display: contents;
+    }
+    .header-icon-group {
+        grid-column: 2;
+        grid-row: 1;
+        gap: 6px;
+        flex-wrap: nowrap;
+    }
+    .header-icon-group .btn-icon-round {
+        min-width: 36px;
+        min-height: 36px;
+        width: 36px;
+        height: 36px;
+    }
+    .header-status-group {
+        grid-column: 1 / -1;
+        grid-row: 2;
         justify-content: space-between;
         gap: 6px;
     }
-    .brand-text h1 {
-        font-size: 1.02rem;
-    }
     .pwa-badge {
-        padding: 4px 8px;
-        font-size: 0.72rem;
+        padding: 2px 8px;
+        font-size: 0.7rem;
         gap: 5px;
     }
 }
@@ -1339,6 +1369,65 @@ select option {
     font-size: 0.84rem;
     font-weight: 700;
     color: var(--amber);
+}
+
+.expected-pieces-row {
+    margin-top: 8px;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.expected-pieces-row[hidden] {
+    display: none !important;
+}
+
+.expected-pieces-row.overtime {
+    border-color: var(--amber);
+}
+
+.expected-pieces-main {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.expected-pieces-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.expected-pieces-val {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--cyan);
+}
+
+.expected-pieces-row.overtime .expected-pieces-val {
+    color: var(--amber);
+}
+
+.expected-pieces-pace {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.history-load-more {
+    display: flex;
+    justify-content: center;
+    padding: 12px 0 4px;
+}
+
+.history-load-more[hidden] {
+    display: none !important;
 }
 
 .summary-note-row {

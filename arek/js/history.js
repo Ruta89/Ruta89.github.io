@@ -523,6 +523,21 @@
         }
 
         listDiv.replaceChildren(fragment);
+        syncLoadOlderButton();
+    }
+
+    function syncLoadOlderButton() {
+        const wrap = document.getElementById('historyLoadMoreWrap');
+        const btn = document.getElementById('btnLoadOlderHistory');
+        if (!wrap || !btn) return;
+
+        const canLoad = typeof Storage.hasMoreOlderEntries === 'function' && Storage.hasMoreOlderEntries();
+        wrap.hidden = !canLoad;
+        if (canLoad) {
+            const loading = typeof Storage.isLoadingOlderEntries === 'function' && Storage.isLoadingOlderEntries();
+            btn.disabled = loading;
+            btn.textContent = loading ? 'Ładowanie…' : 'Załaduj starsze zlecenia';
+        }
     }
 
     async function deleteItem(id) {

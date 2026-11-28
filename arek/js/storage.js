@@ -12,9 +12,17 @@
 
     const COLLECTION_NAME = 'zawiesia_history';
     const FIRESTORE_BATCH_LIMIT = 500;
+    const RECENT_WINDOW_DAYS = 90;
+    const OLDER_PAGE_SIZE = 200;
+    const LOCAL_HISTORY_MAX_ITEMS = 500;
 
     let dbFirestore = null;
     let globalHistory = [];
+    let recentItems = [];
+    let olderItems = [];
+    let recentCutoffMs = 0;
+    let hasMoreOlder = true;
+    let isLoadingOlder = false;
     let changeListener = null;
 
     function sanitizeEntry(raw) {
@@ -94,7 +102,10 @@
 
     function persistLocalHistory(items) {
         try {
-            localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(items));
+            const bounded = items.length > LOCAL_HISTORY_MAX_ITEMS
+                ? items.slice(-LOCAL_HISTORY_MAX_ITEMS)
+                : items;
+            localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(bounded));
         } catch (err) {
             console.warn('Nie udało się zapisać historii w localStorage:', err);
         }
@@ -110,6 +121,13 @@
         return [...items].sort((a, b) => Number(a.id) - Number(b.id));
     }
 
+    function rebuildGlobalHistory() {
+        const byId = new Map();
+        olderItems.forEach((item) => byId.set(Number(item.id), item));
+        recentItems.forEach((item) => byId.set(Number(item.id), item));
+        globalHistory = normalizeAndSort(Array.from(byId.values()));
+    }
+
     function isCloudEnabled() {
         return Boolean(dbFirestore);
     }
@@ -120,11 +138,16 @@
 
     function init(onChange) {
         changeListener = onChange;
+        recentCutoffMs = Date.now() - RECENT_WINDOW_DAYS * 24 * 60 * 60 * 1000;
+        olderItems = [];
+        recentItems = [];
+        hasMoreOlder = true;
 
         globalHistory = normalizeAndSort(loadLocalHistory());
         notifyChange();
 
         if (typeof global.firebase === 'undefined') {
+            hasMoreOlder = false;
             updateCloudBadge('local', 'Tryb lokalny');
             return;
         }
@@ -143,6 +166,7 @@
 
             dbFirestore
                 .collection(COLLECTION_NAME)
+                .where('id', '>=', recentCutoffMs)
                 .orderBy('id', 'asc')
                 .onSnapshot(
                     { includeMetadataChanges: true },
@@ -161,7 +185,8 @@
                             return;
                         }
 
-                        globalHistory = normalizeAndSort(cloudItems);
+                        recentItems = cloudItems;
+                        rebuildGlobalHistory();
                         persistLocalHistory(globalHistory);
 
                         if (!navigator.onLine) {
@@ -315,6 +340,59 @@
         };
     }
 
+    async function loadOlderEntries(pageSize = OLDER_PAGE_SIZE) {
+        if (!dbFirestore || isLoadingOlder || !hasMoreOlder) {
+            return { addedCount: 0, hasMore: hasMoreOlder };
+        }
+
+        isLoadingOlder = true;
+        try {
+            const oldestId = globalHistory.length > 0
+                ? Math.min(...globalHistory.map((item) => Number(item.id)))
+                : recentCutoffMs;
+
+            const snapshot = await dbFirestore
+                .collection(COLLECTION_NAME)
+                .where('id', '<', oldestId)
+                .orderBy('id', 'desc')
+                .limit(pageSize)
+                .get();
+
+            const existingIds = new Set(globalHistory.map((item) => Number(item.id)));
+            const fetched = [];
+            snapshot.forEach((doc) => {
+                const data = doc.data();
+                if (data && Number.isFinite(Number(data.id)) && Number(data.id) > 0) {
+                    const clean = sanitizeEntry(data);
+                    if (!existingIds.has(clean.id)) {
+                        existingIds.add(clean.id);
+                        fetched.push(clean);
+                    }
+                }
+            });
+
+            if (fetched.length > 0) {
+                olderItems = [...olderItems, ...fetched];
+                rebuildGlobalHistory();
+                persistLocalHistory(globalHistory);
+                notifyChange();
+            }
+
+            hasMoreOlder = snapshot.size >= pageSize;
+            return { addedCount: fetched.length, hasMore: hasMoreOlder };
+        } finally {
+            isLoadingOlder = false;
+        }
+    }
+
+    function hasMoreOlderEntries() {
+        return Boolean(dbFirestore) && hasMoreOlder;
+    }
+
+    function isLoadingOlderEntries() {
+        return isLoadingOlder;
+    }
+
     RutaApp.Storage = {
         init,
         isCloudEnabled,
@@ -323,6 +401,9 @@
         updateEntry,
         deleteEntry,
         clearAllEntries,
-        importEntries
+        importEntries,
+        loadOlderEntries,
+        hasMoreOlderEntries,
+        isLoadingOlderEntries
     };
 })(window);
