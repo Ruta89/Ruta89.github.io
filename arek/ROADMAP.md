@@ -4,6 +4,13 @@ Plan rozwoju aplikacji na podstawie obecnego stanu kodu oraz komentarzy technicz
 
 ---
 
+## Planowane
+
+- [ ] **Wibracje ostrzegawcze i alarmowe (`Vibration API`)**:
+  - Dodanie w `js/audio.js` sekwencji `navigator.vibrate()` zsynchronizowanych z progami ostrzegawczymi i alarmem końcowym (z osobnym przełącznikiem lub powiązane z wyciszeniem), aby poprawić odbiór powiadomień na głośnej hali produkcyjnej.
+
+---
+
 ## Krótkoterminowe (Priorytet wysoki)
 
 - [ ] **Uwierzytelnianie na tabletach produkcyjnych (Firebase Auth)**:
