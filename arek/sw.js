@@ -1,4 +1,4 @@
-const CACHE_NAME = 'antygravity-czasomierz-v3';
+const CACHE_NAME = 'antygravity-czasomierz-v5';
 const URLS_TO_CACHE = [
   './',
   './index.html',

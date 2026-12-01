@@ -5,8 +5,8 @@
   "scope": "./",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0b0f19",
-  "theme_color": "#0b0f19",
+  "background_color": "#0e1114",
+  "theme_color": "#0e1114",
   "description": "Kalkulator parametrów technologicznych zawiesi wężowych, podwójny timer produkcyjny i dziennik zleceń PWA.",
   "icons": [
     {

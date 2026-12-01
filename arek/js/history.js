@@ -411,7 +411,7 @@
 
             const thead = document.createElement('thead');
             const headRow = document.createElement('tr');
-            const headers = ['Godzina', 'Tonaż', 'L1 [m]', 'Sztuki', 'Czas Zlecenia', 'Waga [kg]', 'Opcje'];
+            const headers = ['Godzina', 'Tonaż', 'L1 [m]', 'Sztuki', 'Czas zlecenia', 'Waga [kg]', 'Opcje'];
             headers.forEach((hText, idx) => {
                 const th = document.createElement('th');
                 th.scope = 'col';
@@ -469,7 +469,7 @@
 
                 if (isSimple) {
                     tr.appendChild(makeCell('Godzina:', dispTime));
-                    const tonCell = makeCell('Tonaż:', 'Prosty Timer', 'var(--purple)', true);
+                    const tonCell = makeCell('Tonaż:', 'Prosty timer', 'var(--purple)', true);
                     appendEntryExtras(tonCell, item);
                     tr.appendChild(tonCell);
 
@@ -486,7 +486,7 @@
                     appendColoredLine(durationTd, 'Fakt: ', `${parsedActualTime.toFixed(1)} min`, 'var(--amber)', false);
                     tr.appendChild(durationTd);
 
-                    tr.appendChild(makeCell('Waga [kg]:', '—', 'var(--text-dim)', false));
+                    tr.appendChild(makeCell('Waga [kg]:', '-', 'var(--text-dim)', false));
                 } else {
                     tr.appendChild(makeCell('Godzina:', dispTime));
                     const tonCell = makeCell('Tonaż:', `${item.ton} t`, 'var(--cyan)', true);
@@ -496,7 +496,7 @@
                     tr.appendChild(makeCell('Sztuki:', `${item.pieces} szt`, null, true));
 
                     const durationTd = document.createElement('td');
-                    durationTd.setAttribute('data-label', 'Czas Zlecenia:');
+                    durationTd.setAttribute('data-label', 'Czas zlecenia:');
                     appendColoredLine(durationTd, 'Norma: ', `${parsedTime.toFixed(1)} min`, 'var(--primary)', true);
                     appendColoredLine(durationTd, 'Fakt: ', `${parsedActualTime.toFixed(1)} min`, 'var(--amber)', true);
                     appendColoredLine(
@@ -589,7 +589,7 @@
         const editFormEl = document.getElementById('edit-form');
 
         if (editTitleEl) {
-            editTitleEl.textContent = isSimple ? 'Edycja Wpisu — Prosty Timer' : 'Edycja Zlecenia Produkcyjnego';
+            editTitleEl.textContent = isSimple ? 'Edycja wpisu (Prosty timer)' : 'Edycja zlecenia';
         }
         if (editTypeEl) editTypeEl.value = isSimple ? 'simple' : 'order';
         if (orderFieldsEl) orderFieldsEl.hidden = isSimple;

@@ -30,6 +30,6 @@
     var effective = isExplicit ? stored : (prefersDark ? 'dark' : 'light');
     var themeColorMeta = document.querySelector('meta[name="theme-color"]');
     if (themeColorMeta) {
-        themeColorMeta.setAttribute('content', effective === 'light' ? '#eef2f6' : '#0b0f19');
+        themeColorMeta.setAttribute('content', effective === 'light' ? '#e9edf0' : '#0e1114');
     }
 })();

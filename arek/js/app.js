@@ -88,7 +88,7 @@
             }
             const effective = storedVal || (mediaDark?.matches ? 'dark' : 'light');
             if (themeColorMeta) {
-                themeColorMeta.setAttribute('content', effective === 'light' ? '#eef2f6' : '#0b0f19');
+                themeColorMeta.setAttribute('content', effective === 'light' ? '#e9edf0' : '#0e1114');
             }
         }
 
@@ -164,7 +164,7 @@
                     if (moveFocus) btn.focus();
                     if (typeof btn.scrollIntoView === 'function') {
                         try {
-                            btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                            btn.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
                         } catch (_) {
                             // ignoruj
                         }
@@ -207,7 +207,7 @@
 
         function showSwUpdateToast(worker) {
             if (!worker) return;
-            UI.showToast('Dostępna nowa wersja aplikacji — odśwież', 'info', {
+            UI.showToast('Dostępna nowa wersja aplikacji. Odśwież, aby zaktualizować.', 'info', {
                 id: 'sw-update-toast',
                 persistent: true,
                 dismissible: true,
@@ -456,7 +456,7 @@
                     clockEl.textContent = UI.formatClockTime(Math.round(mins * 60));
                     clockEl.classList.add('preview-mode');
                 }
-                if (labelEl) labelEl.textContent = 'NORMA (PODGLĄD)';
+                if (labelEl) labelEl.textContent = 'Norma (podgląd)';
                 if (endEl) {
                     endEl.textContent = `~${UI.formatEndTimeText(Date.now() + mins * 60000, includeSeconds)}`;
                 }
@@ -465,7 +465,7 @@
                     clockEl.textContent = '00:00:00';
                     clockEl.classList.remove('preview-mode');
                 }
-                if (labelEl) labelEl.textContent = 'POZOSTAŁY CZAS';
+                if (labelEl) labelEl.textContent = 'Pozostały czas';
                 if (endEl) endEl.textContent = 'Koniec: --:--:--';
             }
         }

@@ -261,7 +261,7 @@
                 if (statusMessage && !statusMessage.querySelector('.badge-overtime')) {
                     const overtimeBadge = document.createElement('span');
                     overtimeBadge.className = 'badge-overtime pulsing-badge';
-                    overtimeBadge.textContent = '⚠️ PRZEKROCZONO CZAS NORMATYWNY!';
+                    overtimeBadge.textContent = 'Przekroczono czas normatywny';
                     statusMessage.replaceChildren(overtimeBadge);
                 }
 
@@ -293,7 +293,7 @@
         function applyRunningUI() {
             if (runningClassTarget) runningClassTarget.classList.add('timer-running');
             if (clockDisplay) clockDisplay.classList.remove('preview-mode');
-            if (clockLabel) clockLabel.textContent = 'POZOSTAŁY CZAS';
+            if (clockLabel) clockLabel.textContent = 'Pozostały czas';
             hideOnRun.forEach((el) => {
                 if (el) el.style.display = 'none';
             });
@@ -314,7 +314,7 @@
             Audio.acquireWakeLock(id);
         }
 
-        function applyIdleUI(statusText = 'Zakończono i Zapisano.') {
+        function applyIdleUI(statusText = 'Zakończono i zapisano.') {
             if (runningClassTarget) runningClassTarget.classList.remove('timer-running');
             hideOnRun.forEach((el) => {
                 if (el) el.style.display = '';
@@ -330,7 +330,7 @@
                 clockDisplay.textContent = '00:00:00';
                 clockDisplay.classList.remove('preview-mode');
             }
-            if (clockLabel) clockLabel.textContent = 'POZOSTAŁY CZAS';
+            if (clockLabel) clockLabel.textContent = 'Pozostały czas';
             if (tabBadgeEl) {
                 tabBadgeEl.hidden = true;
                 tabBadgeEl.textContent = '';
@@ -409,7 +409,7 @@
             alarmAcknowledged = false;
             warningsPlayed.clear();
             clearPersistedRunState();
-            applyIdleUI(shouldSave ? 'Zakończono i Zapisano.' : 'Anulowano odliczanie (bez zapisu).');
+            applyIdleUI(shouldSave ? 'Zakończono i zapisano.' : 'Anulowano odliczanie (bez zapisu).');
         }
 
         function cancel() {

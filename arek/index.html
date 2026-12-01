@@ -5,19 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#0b0f19">
+    <meta name="theme-color" content="#0e1114">
     <script src="js/theme-init.js"></script>
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="Kalkulator parametrów produkcji zawiesi wężowych, podwójny timer normatywny i dziennik zleceń PWA.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pl_PL">
     <meta property="og:site_name" content="Antygravity Czasomierz">
-    <meta property="og:title" content="Antygravity Czasomierz — Kalkulator i Timer Produkcji">
+    <meta property="og:title" content="Antygravity Czasomierz: Kalkulator i timer produkcji">
     <meta property="og:description" content="Kalkulator parametrów produkcji zawiesi wężowych, podwójny timer normatywny i dziennik zleceń PWA.">
     <meta property="og:url" content="https://newarek-7889e.web.app/">
     <meta property="og:image" content="https://newarek-7889e.web.app/icons/icon-512x512.png?v=2">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Antygravity Czasomierz — Kalkulator i Timer Produkcji">
+    <meta name="twitter:title" content="Antygravity Czasomierz: Kalkulator i timer produkcji">
     <meta name="twitter:description" content="Kalkulator parametrów produkcji zawiesi wężowych, podwójny timer normatywny i dziennik zleceń PWA.">
     <meta name="twitter:image" content="https://newarek-7889e.web.app/icons/icon-512x512.png?v=2">
     <title>Antygravity Czasomierz</title>
@@ -29,39 +29,77 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <a href="#main-content" class="skip-link">Przejdź do treści głównej</a>
-    <div class="app-wrapper">
-        <!-- GŁÓWNY NAGŁÓWEK APLIKACJI -->
-        <header class="app-header">
+
+    <!-- GŁÓWNY NAGŁÓWEK I NAWIGACJA APLIKACJI -->
+    <header class="app-header">
+        <div class="app-header-inner">
             <div class="brand-container">
                 <div class="brand-icon" aria-hidden="true">
                     <svg viewBox="0 0 64 64" aria-hidden="true">
-                        <line x1="32" y1="5" x2="32" y2="9.5" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="butt"></line>
-                        <line x1="54.5" y1="32" x2="59" y2="32" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="butt"></line>
-                        <line x1="32" y1="54.5" x2="32" y2="59" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="butt"></line>
-                        <line x1="5" y1="32" x2="9.5" y2="32" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="butt"></line>
+                        <line x1="32" y1="5" x2="32" y2="9.5" stroke="#f1f5f9" stroke-width="3.2" stroke-linecap="butt"></line>
+                        <line x1="54.5" y1="32" x2="59" y2="32" stroke="#8e9ca9" stroke-width="2.6" stroke-linecap="butt"></line>
+                        <line x1="32" y1="54.5" x2="32" y2="59" stroke="#8e9ca9" stroke-width="2.6" stroke-linecap="butt"></line>
+                        <line x1="5" y1="32" x2="9.5" y2="32" stroke="#8e9ca9" stroke-width="2.6" stroke-linecap="butt"></line>
                         <circle cx="32" cy="32" r="19" fill="none" stroke="#1e293b" stroke-width="5.2"></circle>
                         <circle cx="32" cy="32" r="19" fill="none" stroke="#10b981" stroke-width="5.2" stroke-dasharray="76.271 119.381" stroke-linecap="butt" transform="rotate(-90 32 32)"></circle>
                         <circle cx="32" cy="32" r="19" fill="none" stroke="#f59e0b" stroke-width="5.2" stroke-dasharray="20.560 119.381" stroke-linecap="butt" transform="rotate(192 32 32)"></circle>
                         <circle cx="32" cy="32" r="11.5" fill="none" stroke="#162033" stroke-width="4.4"></circle>
-                        <circle cx="32" cy="32" r="11.5" fill="none" stroke="#06b6d4" stroke-width="4.4" stroke-dasharray="34.121 72.257" stroke-linecap="butt" transform="rotate(-90 32 32)"></circle>
+                        <circle cx="32" cy="32" r="11.5" fill="none" stroke="#38bdf8" stroke-width="4.4" stroke-dasharray="34.121 72.257" stroke-linecap="butt" transform="rotate(-90 32 32)"></circle>
                         <g transform="rotate(55 32 32)">
-                            <polygon points="32,10.5 34,32 33,39 31,39 30,32" fill="#f8fafc"></polygon>
+                            <polygon points="32,10.5 34,32 33,39 31,39 30,32" fill="#f1f5f9"></polygon>
                         </g>
-                        <circle cx="32" cy="32" r="4.1" fill="#f8fafc"></circle>
-                        <circle cx="32" cy="32" r="1.7" fill="#0b0f19"></circle>
+                        <circle cx="32" cy="32" r="4.1" fill="#f1f5f9"></circle>
+                        <circle cx="32" cy="32" r="1.7" fill="#0e1114"></circle>
                     </svg>
                 </div>
                 <div class="brand-text">
                     <h1>Antygravity Czasomierz</h1>
                 </div>
             </div>
+
+            <!-- PRZEŁĄCZNIK ZAKŁADEK -->
+            <nav class="mobile-tabs-nav" aria-label="Nawigacja po zakładkach" role="tablist">
+                <button type="button" id="tab-calc" class="tab-btn active" role="tab" aria-selected="true"
+                    tabindex="0">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                        <line x1="8" y1="6" x2="16" y2="6"></line>
+                        <line x1="16" y1="14" x2="16" y2="18"></line>
+                        <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"></path>
+                    </svg>
+                    <span>Kalkulator i timer</span>
+                    <span id="tab-calc-badge" class="tab-live-badge" hidden></span>
+                </button>
+                <button type="button" id="tab-simple-timer" class="tab-btn" role="tab" aria-selected="false"
+                    tabindex="-1">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span>Prosty timer</span>
+                    <span id="tab-simple-badge" class="tab-live-badge" hidden></span>
+                </button>
+                <button type="button" id="tab-hist" class="tab-btn" role="tab" aria-selected="false"
+                    tabindex="-1">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                    <span>Dziennik</span>
+                </button>
+            </nav>
 
             <div class="header-actions">
                 <div class="header-status-group">
@@ -73,14 +111,14 @@
                         </svg>
                         <span>Zainstaluj PWA</span>
                     </button>
-                    <div id="firestoreSyncBadge" class="pwa-badge sync-local" role="status" aria-live="polite"
+                    <div id="firestoreSyncBadge" class="status-indicator pwa-badge sync-local" role="status" aria-live="polite"
                         aria-atomic="true" title="Status synchronizacji bazy Firestore">
-                        <span class="pulse-dot" aria-hidden="true"></span>
+                        <span class="status-dot" aria-hidden="true"></span>
                         <span id="firestoreStatusText">Chmura: Łączenie...</span>
                     </div>
-                    <div id="pwaBadge" class="pwa-badge" role="status" aria-live="polite" aria-atomic="true"
+                    <div id="pwaBadge" class="status-indicator pwa-badge" role="status" aria-live="polite" aria-atomic="true"
                         title="Status połączenia sieciowego">
-                        <span class="pulse-dot" aria-hidden="true"></span>
+                        <span class="status-dot" aria-hidden="true"></span>
                         <span id="pwaStatusText">Online</span>
                     </div>
                 </div>
@@ -120,45 +158,10 @@
                     </button>
                 </div>
             </div>
-        </header>
+        </div>
+    </header>
 
-        <!-- PRZEŁĄCZNIK ZAKŁADEK -->
-        <nav class="mobile-tabs-nav" aria-label="Nawigacja po zakładkach" role="tablist">
-            <button type="button" id="tab-calc" class="tab-btn active" role="tab" aria-selected="true"
-                aria-controls="sec-calculator" tabindex="0">
-                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
-                    <line x1="8" y1="6" x2="16" y2="6"></line>
-                    <line x1="16" y1="14" x2="16" y2="18"></line>
-                    <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"></path>
-                </svg>
-                <span>Kalkulator &amp; Timer</span>
-                <span id="tab-calc-badge" class="tab-live-badge" hidden></span>
-            </button>
-            <button type="button" id="tab-simple-timer" class="tab-btn" role="tab" aria-selected="false"
-                aria-controls="sec-simple-timer" tabindex="-1">
-                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 16 14"></polyline>
-                </svg>
-                <span>Prosty Timer</span>
-                <span id="tab-simple-badge" class="tab-live-badge" hidden></span>
-            </button>
-            <button type="button" id="tab-hist" class="tab-btn" role="tab" aria-selected="false"
-                aria-controls="sec-history" tabindex="-1">
-                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                </svg>
-                <span>Dziennik &amp; Statystyki</span>
-            </button>
-        </nav>
-
+    <div class="app-wrapper">
         <!-- GŁÓWNY UKŁAD STRONY -->
         <main id="main-content" class="app-main-grid" tabindex="-1">
 
@@ -169,18 +172,9 @@
                 <div class="card card-form">
                     <div class="card-header">
                         <div class="card-title">
-                            <div class="card-icon-svg cyan" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="3"></circle>
-                                    <path
-                                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
-                                    </path>
-                                </svg>
-                            </div>
-                            <h2>Parametry Zlecenia</h2>
+                            <h2>Parametry zlecenia</h2>
                         </div>
-                        <span id="tonnageColorPill" class="tonnage-color-pill">
+                        <span id="tonnageColorPill" class="tonnage-indicator">
                             <span id="tonnageColorSwatch" class="tonnage-swatch" aria-hidden="true"></span>
                             <span id="tonnageColorLabel">Kolor: Fioletowy</span>
                         </span>
@@ -191,7 +185,7 @@
                             <div class="input-group">
                                 <label for="tonnage">
                                     <span>Tonaż nominalny WLL</span>
-                                    <span class="unit-tag">[ t ]</span>
+                                    <span class="unit-tag">t</span>
                                 </label>
                                 <div class="select-wrapper">
                                     <select id="tonnage">
@@ -203,7 +197,7 @@
                             <div class="input-group">
                                 <label for="length">
                                     <span>Długość robocza L1</span>
-                                    <span class="unit-tag">[ m ]</span>
+                                    <span class="unit-tag">m</span>
                                 </label>
                                 <div class="simple-input-wrapper">
                                     <input type="number" id="length" step="any" min="0.01" placeholder="np. 1.0"
@@ -219,7 +213,7 @@
                             <div class="input-group">
                                 <label for="pieces">
                                     <span>Liczba sztuk</span>
-                                    <span class="unit-tag">[ szt ]</span>
+                                    <span class="unit-tag">szt</span>
                                 </label>
                                 <input type="number" id="pieces" step="1" min="1" placeholder="np. 10"
                                     inputmode="numeric" required data-error="pieces-error">
@@ -254,8 +248,8 @@
 
                             <div class="input-group input-group-full">
                                 <label for="orderNote">
-                                    <span>Notatka / nr zlecenia</span>
-                                    <span class="unit-tag">[ opcjonalnie ]</span>
+                                    <span>Notatka lub nr zlecenia</span>
+                                    <span class="unit-tag">opcjonalnie</span>
                                 </label>
                                 <input type="text" id="orderNote" maxlength="120"
                                     placeholder="np. ZL-2026/114 lub uwaga do partii" autocomplete="off">
@@ -276,7 +270,7 @@
                                 <strong id="summary-ton" class="summary-chip-val">-</strong>
                             </div>
                             <div class="summary-chip">
-                                <span class="summary-chip-label">L1</span>
+                                <span class="summary-chip-label">Długość L1</span>
                                 <strong id="summary-l1" class="summary-chip-val">-</strong>
                             </div>
                             <div class="summary-chip">
@@ -284,7 +278,7 @@
                                 <strong id="summary-pieces" class="summary-chip-val">-</strong>
                             </div>
                             <div class="summary-chip summary-chip-accent">
-                                <span class="summary-chip-label">Licznik</span>
+                                <span class="summary-chip-label">Licznik E_RS</span>
                                 <strong id="summary-counter" class="summary-chip-val">-</strong>
                             </div>
                         </div>
@@ -319,7 +313,8 @@
                     </div>
 
                     <!-- KOREKTA CZASU W TRAKCIE ODLICZANIA -->
-                    <div id="timerAdjustControls" class="timer-adjust-controls" style="display: none;">
+                    <div id="timerAdjustControls" class="timer-adjust-controls" role="group"
+                        aria-label="Korekta czasu odliczania" style="display: none;">
                         <button type="button" class="btn btn-secondary btn-sm" data-adjust-timer="-5"
                             title="Odejmij 5 minut">-5m</button>
                         <button type="button" class="btn btn-secondary btn-sm" data-adjust-timer="-1"
@@ -344,14 +339,13 @@
                                 stroke-width="1" stroke-dasharray="3 5" />
                         </svg>
                         <div class="clock-inner">
-                            <span id="mainClockLabel" class="clock-label">POZOSTAŁY CZAS</span>
+                            <span id="mainClockLabel" class="clock-label">Pozostały czas</span>
                             <div id="clockDisplay">00:00:00</div>
                             <div id="efficiencyDisplay" class="efficiency-badge">
                                 Wydajność: ---%
                             </div>
                             <div class="time-badges-row">
-                                <div id="startTimeDisplay" class="end-time-badge" style="display: none;">Start: --:--
-                                </div>
+                                <div id="startTimeDisplay" class="end-time-badge" style="display: none;">Start: --:--</div>
                                 <div id="endTimeDisplay" class="end-time-badge">Koniec: --:--:--</div>
                             </div>
                         </div>
@@ -374,7 +368,7 @@
                                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect x="4" y="4" width="16" height="16" rx="2"></rect>
                             </svg>
-                            <span>Zakończ i Zapisz</span>
+                            <span>Zakończ i zapisz</span>
                         </button>
 
                         <button type="button" id="cancelBtn" class="btn btn-outline btn-sm btn-cancel-run"
@@ -389,17 +383,9 @@
                 <div id="calcResults" class="card card-results">
                     <div class="card-header">
                         <div class="card-title">
-                            <div class="card-icon-svg emerald" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <line x1="18" y1="20" x2="18" y2="10"></line>
-                                    <line x1="12" y1="20" x2="12" y2="4"></line>
-                                    <line x1="6" y1="20" x2="6" y2="14"></line>
-                                </svg>
-                            </div>
-                            <h2>Wyniki Obliczeń Technologicznych</h2>
+                            <h2>Parametry technologiczne</h2>
                         </div>
-                        <span class="card-subtitle">Dane wg instrukcji Dolezych (SF 7)</span>
+                        <span class="card-subtitle">Norma zakładowa Dolezych (SF 7)</span>
                     </div>
 
                     <div class="metrics-grid metrics-grid-8">
@@ -445,17 +431,17 @@
                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                                 </svg>
-                                <span>Dobór obszyć ochronnych dla zawiesi w gurcie (IP/P3/01-24)</span>
+                                <span>Obszycia ochronne w gurcie (IP/P3/01-24)</span>
                             </div>
-                            <span class="gurt-badge">WLL ≥ 10 t</span>
+                            <span class="gurt-meta">Wymagane dla WLL ≥ 10 t</span>
                         </div>
                         <div class="gurt-grid">
                             <div class="gurt-item">
-                                <span class="gurt-label">Ilość pasm × szerokość gurtu [mm]</span>
+                                <span class="gurt-label">Ilość pasm × szerokość gurtu</span>
                                 <strong id="out-gurt-width" class="gurt-value">-</strong>
                             </div>
                             <div class="gurt-item">
-                                <span class="gurt-label">Długość zakładki [m]</span>
+                                <span class="gurt-label">Długość zakładki</span>
                                 <strong id="out-gurt-overlap" class="gurt-value">1,0 m</strong>
                             </div>
                             <div class="gurt-item">
@@ -474,63 +460,33 @@
                 <div class="card card-stats">
                     <div class="card-header">
                         <div class="card-title">
-                            <div class="card-icon-svg amber" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
-                                    <polyline points="17 6 23 6 23 12"></polyline>
-                                </svg>
-                            </div>
-                            <h2>Statystyki Produkcji</h2>
+                            <h2>Statystyki produkcji</h2>
                         </div>
                         <span class="card-subtitle">Podsumowanie dzisiejsze i łączne</span>
                     </div>
 
                     <div class="stats-grid">
                         <div class="stat-card">
-                            <div class="stat-icon-wrapper cyan" aria-hidden="true">
-                                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <line x1="16.5" y1="9.4" x2="7.5" y2="4.21"></line>
-                                    <path
-                                        d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
-                                    </path>
-                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                                </svg>
-                            </div>
                             <div class="stat-details">
-                                <span class="stat-label">Wykonane Sztuki</span>
+                                <span class="stat-label">Wykonane sztuki</span>
                                 <div class="stat-value" id="stat-pieces">-</div>
-                                <span class="stat-subtext">Dziś / Całość</span>
+                                <span class="stat-subtext">Dziś / całość</span>
                             </div>
                         </div>
 
                         <div class="stat-card">
-                            <div class="stat-icon-wrapper emerald" aria-hidden="true">
-                                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M12 3v18M6 8l6-5 6 5M6 8l-4 7h8L6 8zm12 0l-4 7h8l-4-7z"></path>
-                                </svg>
-                            </div>
                             <div class="stat-details">
-                                <span class="stat-label">Waga Wyrobów</span>
+                                <span class="stat-label">Waga wyrobów</span>
                                 <div class="stat-value" id="stat-weight">-</div>
-                                <span class="stat-subtext">Dziś / Całość</span>
+                                <span class="stat-subtext">Dziś / całość</span>
                             </div>
                         </div>
 
                         <div class="stat-card">
-                            <div class="stat-icon-wrapper amber" aria-hidden="true">
-                                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                                </svg>
-                            </div>
                             <div class="stat-details">
-                                <span class="stat-label">Efektywność Dzienna</span>
+                                <span class="stat-label">Efektywność dzienna</span>
                                 <div class="stat-value" id="stat-efficiency">-</div>
-                                <span class="stat-subtext">Norma vs Fakt (Dziś)</span>
+                                <span class="stat-subtext">Norma względem faktu (dziś)</span>
                             </div>
                         </div>
                     </div>
@@ -540,24 +496,14 @@
                 <div class="card card-history">
                     <!-- BLOK PODSUMOWANIA WIDOCZNY WYŁĄCZNIE NA WYDRUKU -->
                     <div id="printReportSummary" class="print-report-summary">
-                        <div class="print-report-title">Antygravity Czasomierz — Raport Produkcji</div>
+                        <div class="print-report-title">Antygravity Czasomierz: Raport produkcji</div>
                         <div id="print-meta-line" class="print-meta-line"></div>
                         <div id="print-kpi-line" class="print-kpi-line"></div>
                     </div>
 
                     <div class="history-header">
                         <div class="card-title">
-                            <div class="card-icon-svg cyan" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                    <polyline points="14 2 14 8 20 8"></polyline>
-                                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                                    <polyline points="10 9 9 9 8 9"></polyline>
-                                </svg>
-                            </div>
-                            <h2>Dziennik Produkcji</h2>
+                            <h2>Dziennik produkcji</h2>
                         </div>
 
                         <div class="history-controls-bar">
@@ -589,7 +535,7 @@
 
                     <!-- NARZĘDZIA AKCJI I EKSPORTU -->
                     <div class="history-toolbar">
-                        <div class="toolbar-group">
+                        <div class="toolbar-primary-group">
                             <button type="button" id="btnPrintReport" class="btn btn-outline btn-sm">
                                 <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -599,38 +545,28 @@
                                     </path>
                                     <rect x="6" y="14" width="12" height="8"></rect>
                                 </svg>
-                                <span>Drukuj Raport</span>
+                                <span>Drukuj raport</span>
                             </button>
 
-                            <button type="button" id="btnExportFilteredCSV" class="btn btn-outline btn-sm"
-                                title="Eksportuj do CSV wyłącznie wpisy widoczne po filtrowaniu">
-                                <span>CSV (Widok)</span>
-                            </button>
+                            <div class="toolbar-segmented" role="group" aria-label="Eksport i import danych">
+                                <button type="button" id="btnExportFilteredCSV" class="btn btn-outline btn-sm"
+                                    title="Eksportuj do CSV wyłącznie wpisy widoczne po filtrowaniu">
+                                    <span>CSV (widok)</span>
+                                </button>
 
-                            <button type="button" id="btnExportCSV" class="btn btn-outline btn-sm"
-                                title="Eksportuj całą historię do CSV">
-                                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path>
-                                </svg>
-                                <span>CSV (Całość)</span>
-                            </button>
+                                <button type="button" id="btnExportCSV" class="btn btn-outline btn-sm"
+                                    title="Eksportuj całą historię do CSV">
+                                    <span>CSV (całość)</span>
+                                </button>
 
-                            <button type="button" id="btnExportJSON" class="btn btn-outline btn-sm">
-                                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path>
-                                </svg>
-                                <span>Eksport JSON</span>
-                            </button>
+                                <button type="button" id="btnExportJSON" class="btn btn-outline btn-sm">
+                                    <span>Eksport JSON</span>
+                                </button>
 
-                            <button type="button" id="btnImportJSON" class="btn btn-outline btn-sm">
-                                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path>
-                                </svg>
-                                <span>Import JSON</span>
-                            </button>
+                                <button type="button" id="btnImportJSON" class="btn btn-outline btn-sm">
+                                    <span>Import JSON</span>
+                                </button>
+                            </div>
                             <input type="file" id="importFile" accept=".json" style="display: none;">
                         </div>
 
@@ -653,24 +589,17 @@
             <!-- SEKCJA 3: PROSTY TIMER -->
             <section id="sec-simple-timer" class="app-section" role="tabpanel" aria-labelledby="tab-simple-timer" hidden>
                 <div class="card card-timer card-simple-timer-modern">
-                    <div class="card-header" style="width: 100%;">
+                    <div class="card-header">
                         <div class="card-title">
-                            <div class="card-icon-svg emerald" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <polyline points="12 6 12 12 16 14"></polyline>
-                                </svg>
-                            </div>
-                            <h2>Prosty Timer Produkcyjny</h2>
+                            <h2>Prosty timer produkcyjny</h2>
                         </div>
                         <span class="card-subtitle">Szybkie odliczanie i kontrola normy czasu</span>
                     </div>
 
                     <!-- SZYBKIE PRESETY CZASU -->
                     <div id="simplePresetsBox" class="simple-presets-wrapper">
-                        <span class="presets-label">Szybki wybór normy czasu:</span>
-                        <div class="presets-grid">
+                        <span class="presets-label">Szybki wybór normy czasu</span>
+                        <div class="presets-grid" role="group" aria-label="Szybki wybór normy czasu">
                             <button type="button" class="preset-pill" data-preset-hours="0.0833"
                                 data-preset-minutes="5" data-preset-label="5 min">5 min</button>
                             <button type="button" class="preset-pill" data-preset-hours="0.25"
@@ -713,8 +642,8 @@
 
                         <div class="input-group">
                             <label for="simpleNote">
-                                <span>Notatka / opis</span>
-                                <span class="unit-tag">[ opcjonalnie ]</span>
+                                <span>Notatka lub opis</span>
+                                <span class="unit-tag">opcjonalnie</span>
                             </label>
                             <input type="text" id="simpleNote" maxlength="120"
                                 placeholder="np. Zadanie pomocnicze, kontrola..." autocomplete="off">
@@ -744,7 +673,8 @@
                     </div>
 
                     <!-- KOREKTA CZASU DLA PROSTEGO TIMERA -->
-                    <div id="simpleTimerAdjustControls" class="timer-adjust-controls" style="display: none;">
+                    <div id="simpleTimerAdjustControls" class="timer-adjust-controls" role="group"
+                        aria-label="Korekta czasu odliczania" style="display: none;">
                         <button type="button" class="btn btn-secondary btn-sm" data-adjust-simple="-5"
                             title="Odejmij 5 minut">-5m</button>
                         <button type="button" class="btn btn-secondary btn-sm" data-adjust-simple="-1"
@@ -769,14 +699,13 @@
                                 stroke-width="1" stroke-dasharray="3 5" />
                         </svg>
                         <div class="clock-inner">
-                            <span id="simpleClockLabel" class="clock-label">POZOSTAŁY CZAS</span>
+                            <span id="simpleClockLabel" class="clock-label">Pozostały czas</span>
                             <div id="simpleClockDisplay">00:00:00</div>
                             <div id="simpleEfficiencyDisplay" class="efficiency-badge">
                                 Wydajność: ---%
                             </div>
                             <div class="time-badges-row">
-                                <div id="simpleStartTimeDisplay" class="end-time-badge" style="display: none;">Start:
-                                    --:--</div>
+                                <div id="simpleStartTimeDisplay" class="end-time-badge" style="display: none;">Start: --:--</div>
                                 <div id="simpleEndTimeDisplay" class="end-time-badge">Koniec: --:--:--</div>
                             </div>
                         </div>
@@ -798,7 +727,7 @@
                                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect x="4" y="4" width="16" height="16" rx="2"></rect>
                             </svg>
-                            <span>Zakończ i Zapisz</span>
+                            <span>Zakończ i zapisz</span>
                         </button>
 
                         <button type="button" id="simpleCancelBtn" class="btn btn-outline btn-sm btn-cancel-run"
@@ -816,7 +745,7 @@
     <dialog id="edit-modal" class="modal-dialog" closedby="any" aria-labelledby="edit-modal-title">
         <div class="modal-card">
             <div class="modal-header">
-                <h2 id="edit-modal-title">Edycja Zlecenia Produkcyjnego</h2>
+                <h2 id="edit-modal-title">Edycja zlecenia</h2>
                 <button type="button" id="btnCloseEditModal" class="btn-close-modal" aria-label="Zamknij okno edycji"
                     title="Zamknij">✕</button>
             </div>
@@ -828,14 +757,14 @@
 
                     <div id="edit-order-fields" class="edit-order-fields">
                         <div class="input-group">
-                            <label for="edit-ton">Tonaż [ t ]:</label>
+                            <label for="edit-ton">Tonaż [t]:</label>
                             <select id="edit-ton">
                                 <option value="1.0">1.0 t</option>
                             </select>
                         </div>
 
                         <div class="input-group">
-                            <label for="edit-l1">Długość L1 [ m ]:</label>
+                            <label for="edit-l1">Długość L1 [m]:</label>
                             <input type="number" id="edit-l1" step="any" min="0.01" inputmode="decimal" required
                                 autofocus data-error="edit-l1-error">
                             <div id="edit-l1-error" class="field-error">
@@ -845,7 +774,7 @@
                         </div>
 
                         <div class="input-group">
-                            <label for="edit-pieces">Liczba sztuk [ szt ]:</label>
+                            <label for="edit-pieces">Liczba sztuk [szt]:</label>
                             <input type="number" id="edit-pieces" step="1" min="1" inputmode="numeric" required
                                 data-error="edit-pieces-error">
                             <div id="edit-pieces-error" class="field-error">
@@ -856,7 +785,7 @@
                     </div>
 
                     <div class="input-group">
-                        <label for="edit-time">Czas wg normy [ min ]:</label>
+                        <label for="edit-time">Czas wg normy [min]:</label>
                         <input type="number" id="edit-time" step="any" min="0.1" inputmode="decimal" required
                             data-error="edit-time-error">
                         <div id="edit-time-error" class="field-error">
@@ -866,7 +795,7 @@
                     </div>
 
                     <div class="input-group">
-                        <label for="edit-actual-time">Czas faktyczny [ min ]:</label>
+                        <label for="edit-actual-time">Czas faktyczny [min]:</label>
                         <input type="number" id="edit-actual-time" step="any" min="0.1" inputmode="decimal" required
                             data-error="edit-actual-time-error">
                         <div id="edit-actual-time-error" class="field-error">
@@ -876,7 +805,7 @@
                     </div>
 
                     <div class="input-group">
-                        <label for="edit-note">Notatka [ opcjonalnie ]:</label>
+                        <label for="edit-note">Notatka [opcjonalnie]:</label>
                         <input type="text" id="edit-note" maxlength="120"
                             placeholder="np. Nr zlecenia lub uwaga" autocomplete="off">
                     </div>
@@ -884,7 +813,7 @@
 
                 <div class="modal-footer">
                     <button type="button" id="btnCancelEdit" class="btn btn-secondary">Anuluj</button>
-                    <button type="submit" id="btnSaveEdit" class="btn btn-primary">Zapisz Zmiany</button>
+                    <button type="submit" id="btnSaveEdit" class="btn btn-primary">Zapisz zmiany</button>
                 </div>
             </form>
         </div>
